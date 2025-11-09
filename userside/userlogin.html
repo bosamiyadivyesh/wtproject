@@ -135,6 +135,39 @@
             </div>
         </div>
     </div>
+	<script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            let isValid = true;
+
+            const email = document.getElementById('uname').value.trim();
+            const password = document.getElementById('upass').value.trim();
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+
+            // Clear old errors
+            emailError.textContent = "";
+            passwordError.textContent = "";
+
+            // Email validation (basic)
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                emailError.textContent = "Please enter a valid email address.";
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters.";
+                isValid = false;
+            }
+
+            if (!isValid) {
+                event.preventDefault(); // stop form from submitting
+            } else {
+                alert("Login Successful!");
+            }
+        });
+    </script>
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
 </body>
